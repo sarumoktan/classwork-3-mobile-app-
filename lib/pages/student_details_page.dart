@@ -11,11 +11,8 @@ class StudentDetailsPage extends StatefulWidget {
 }
 
 class _StudentDetailsPageState extends State<StudentDetailsPage> {
-  final List<Student> _students = [
-    const Student(id: '1', name: 'Aarav Sharma', course: 'BSc.CSIT', age: 20),
-    const Student(id: '2', name: 'Priya Thapa', course: 'BCA', age: 19),
-    const Student(id: '3', name: 'Rohan Adhikari', course: 'BIT', age: 21),
-  ];
+
+  final List<Student> _students = [];
 
   final _nameController = TextEditingController();
   final _courseController = TextEditingController();
@@ -29,6 +26,7 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
     super.dispose();
   }
 
+  // Add student
   void _addStudent() {
     final name = _nameController.text.trim();
     final course = _courseController.text.trim();
@@ -53,11 +51,14 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
     _nameController.clear();
     _courseController.clear();
     _ageController.clear();
+
     showMySnackBar(context, 'Student added');
   }
 
+  // Delete student
   Future<void> _deleteStudent(int index) async {
     final student = _students[index];
+
     final confirmed = await showDeleteAlertDialog(
       context,
       studentName: student.name,
@@ -68,6 +69,7 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
     setState(() {
       _students.removeAt(index);
     });
+
     showMySnackBar(context, '${student.name} deleted');
   }
 
@@ -75,10 +77,13 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Student Details')),
+
       body: Padding(
         padding: const EdgeInsets.all(16),
+
         child: Column(
           children: [
+            // Student name
             TextField(
               controller: _nameController,
               decoration: const InputDecoration(
@@ -86,7 +91,10 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
                 border: OutlineInputBorder(),
               ),
             ),
+
             const SizedBox(height: 8),
+
+            // Course and age
             Row(
               children: [
                 Expanded(
@@ -99,7 +107,9 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
                     ),
                   ),
                 ),
+
                 const SizedBox(width: 8),
+
                 Expanded(
                   child: TextField(
                     controller: _ageController,
@@ -112,7 +122,10 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
                 ),
               ],
             ),
+
             const SizedBox(height: 10),
+
+            // Add student button
             SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
@@ -121,19 +134,27 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
                 label: const Text('Add Student'),
               ),
             ),
+
             const SizedBox(height: 12),
+
+            // Display student list
             Expanded(
               child: _students.isEmpty
                   ? const Center(child: Text('No students available'))
                   : ListView.builder(
                       itemCount: _students.length,
+
                       itemBuilder: (context, index) {
                         final s = _students[index];
+
                         return Card(
                           child: ListTile(
                             leading: CircleAvatar(child: Text(s.name[0])),
+
                             title: Text(s.name),
+
                             subtitle: Text('${s.course} • Age ${s.age}'),
+
                             trailing: IconButton(
                               icon: const Icon(Icons.delete, color: Colors.red),
                               onPressed: () => _deleteStudent(index),
@@ -149,3 +170,4 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
     );
   }
 }
+

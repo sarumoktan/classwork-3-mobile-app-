@@ -1,4 +1,3 @@
-import 'package:class_work_3/bottom_pages/dashboard2_page.dart';
 import 'package:class_work_3/pages/dashboard_page.dart';
 import 'package:material_ui/material_ui.dart';
 
